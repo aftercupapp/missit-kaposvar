@@ -979,8 +979,8 @@ html,body{background:var(--bg-base-a)!important;}
 
 .dep .kocsi{flex:none;margin-left:auto;min-width:46px;text-align:center;padding:3px 8px 4px;border-radius:12px;background:rgba(30,156,147,.14);color:var(--turquoise);font-weight:800;font-size:16px;line-height:1.05;}
 .dep .kocsi small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.2px;opacity:.85;}
-.kn{font-size:10.5px;font-weight:800;color:var(--turquoise);}
-.tt sup.kn{margin-left:2px;vertical-align:top;font-size:9px;}
+.kn{display:block;font-size:10.5px;font-weight:800;color:var(--turquoise);}
+.betatag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(201,122,43,.16);color:var(--amber);font-size:9.5px;font-weight:800;letter-spacing:.5px;vertical-align:1px;}
 .ios-row .chev{transition:transform .25s;}
 .ios-row.open .chev{transform:rotate(90deg);}
 .iosguide{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
@@ -991,7 +991,6 @@ html,body{background:var(--bg-base-a)!important;}
 .iosguide li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--maroon);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
 .iosguide li svg{width:17px;height:17px;vertical-align:-3px;color:var(--maroon);}
 .iosguide .iosnote{margin:2px 14px 12px;padding:9px 12px;border-radius:12px;background:var(--turquoise-dim);color:var(--ink);font-size:12.5px;line-height:1.45;}
-.betatag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(201,122,43,.16);color:var(--amber);font-size:9.5px;font-weight:800;letter-spacing:.5px;vertical-align:1px;}
 </style></head>
 <body>
 <div id="app">
@@ -1154,26 +1153,27 @@ Object.keys(STOPS).forEach(sid => {
   const name = STOPS[sid][0];
   (STOPS_BY_NAME[name] = STOPS_BY_NAME[name] || []).push(sid);
 });
-const KOCSI = {"stop":{"720888":125,"724806":120,"720886":127,"720887":126,"724677":132,"720894":134,"720892":131,"720889":124,"724678":135,"720893":130,"125":125,"120":120,"128":128,"127":127,"126":126,"134":134,"132":132,"131":131,"124":124,"136":136,"135":135,"130":130},"dep":{"42|14:05":134,"74|14:30":136,"75|21:10":136,"41|07:30":128,"75|08:00":136,"40|22:38":126,"41|06:30":128,"75|09:40":136,"49|09:40":134,"75|12:35":136,"75|16:15":136,"40|09:35":126,"75|05:35":136,"91|09:05":131,"41|08:15":128,"40|14:25":126,"75|10:10":136,"75|13:30":136,"40|05:30":126,"74|06:35":136,"92|05:20":131,"42|15:40":134,"75|07:30":136,"75|06:30":136,"82|09:35":135,"48|15:10":128,"82|16:00":135,"13|05:20":128,"75|14:35":136,"87|07:15":130,"48|11:00":128,"63|16:25":131,"41|14:00":128,"42|19:50":134,"43|15:15":134,"46|13:35":132,"71|14:25":134,"71|08:15":134,"75|12:10":136,"46|05:00":132,"13|19:20":128,"41|19:50":128,"49|11:40":134,"42|06:25":134,"75|04:30":136,"41|06:55":128,"87|13:20":130,"91|11:30":131,"49|10:25":134,"46|07:40":132,"42|10:40":134,"13|13:10":128,"13|06:10":128,"40|11:20":126,"42|13:15":134,"75|20:55":136,"13|13:35":128,"13|09:10":128,"48|09:00":128,"48|13:00":128,"42|10:00":134,"75|17:30":136,"75|09:30":136,"41|17:25":128,"41|11:05":128,"41|17:40":128,"75|05:50":136,"41|08:55":128,"83|14:35":135,"48|08:10":128,"71|06:25":134,"13|15:10":128,"86|05:20":130,"40|04:45":126,"48|13:40":128,"40|17:10":126,"75|11:45":136,"91|14:30":131,"42|12:40":134,"75|11:05":136,"86|06:50":130,"40|14:30":126,"13|14:40":128,"71|16:25":134,"75|10:00":136,"46|06:50":132,"13|17:10":128,"91|05:55":131,"75|22:38":136,"49|14:20":134,"40|06:35":126,"41|19:45":128,"13|11:10":128,"42|13:10":134,"42|06:10":134,"91|16:20":131,"63|15:25":131,"42|09:30":134,"40|11:50":126,"40|16:20":126,"63|05:10":131,"41|13:10":128,"42|12:30":134,"13|08:10":128,"42|11:30":134,"63|08:40":131,"82|08:10":135,"41|12:30":128,"75|20:45":136,"87|21:20":130,"75|19:45":136,"42|15:10":134,"13|16:10":128,"91|17:20":131,"49|13:40":134,"75|13:10":136,"91|15:15":131,"40|19:40":126,"91|07:30":131,"75|05:00":136,"87|05:30":130,"42|17:10":134,"40|18:00":126,"92|10:05":131,"49|11:00":134,"13|18:10":128,"41|14:30":128,"48|09:40":128,"82|15:30":135,"40|06:05":126,"13|07:10":128,"71|04:55":134,"41|11:55":128,"75|20:00":136,"91|18:20":131,"13|06:05":128,"75|14:30":136,"92|16:45":131,"46|17:55":132,"41|10:15":128,"75|21:55":136,"75|19:00":136,"75|11:10":136,"75|09:00":136,"41|21:30":128,"49|09:00":134,"49|13:00":134,"40|17:55":126,"75|06:50":136,"40|18:40":126,"42|11:20":134,"75|17:00":136,"41|10:30":128,"48|11:40":128,"40|08:00":126,"40|09:40":126,"75|05:05":136,"75|16:20":136,"71|10:15":134,"91|13:30":131,"42|08:30":134,"40|08:45":126,"41|16:40":128,"42|18:10":134,"63|06:40":131,"41|18:05":128,"91|21:15":131,"41|08:30":128,"42|05:10":134,"42|14:40":134,"41|15:50":128,"75|10:30":136,"40|07:30":126,"13|10:10":128,"49|08:25":134,"42|08:40":134,"42|12:00":134,"41|05:10":128,"87|19:00":130,"92|07:05":131,"92|06:30":131,"40|12:25":126,"43|09:30":134,"75|16:40":136,"92|14:25":131,"75|08:30":136,"43|11:30":134,"75|15:50":136,"75|18:10":136,"42|16:45":134,"71|18:25":134,"41|06:05":128,"48|07:20":128,"42|09:20":134,"63|07:00":131,"87|21:30":130,"75|18:00":136,"75|15:30":136,"13|12:10":128,"75|15:00":136,"41|16:45":128,"49|12:25":134,"42|19:10":134,"41|05:15":128,"75|07:10":136,"83|10:35":135,"49|15:00":134,"91|09:30":131,"71|12:10":134,"42|15:45":134,"46|11:35":132,"86|13:25":130,"13|15:40":128,"63|14:25":131,"41|06:00":128,"41|18:40":128,"42|10:30":134,"63|12:40":131,"42|20:50":134,"60|22:38":132,"42|16:15":134,"91|13:15":131,"63|11:40":131,"92|12:05":131,"40|07:00":126,"40|16:50":126,"91|11:05":131,"75|13:55":136,"42|14:45":134,"75|13:45":136,"75|07:45":136,"41|13:20":128,"46|22:38":132,"42|07:50":134,"40|21:20":126,"42|07:30":134,"41|14:45":128,"42|21:15":134,"42|06:30":134,"86|05:30":130,"46|09:35":132,"92|08:05":131}};
+/* Kocsiállások: forrás a Kaposvári Közlekedési Zrt. menetrendi tájékoztatója (2026.11.01.), „Autóbusz-állomás kocsiállásairól induló járatok” */
+const KOCSI_ROUTE = {'12':25,'13':28,'31':27,'32':27,'40':26,'41':28,'42':34,'43':34,'46':32,'47':{t:32,d:34},'48':28,'49':34,'60':32,'61':31,'62':31,'63':31,'70':24,'71':34,'74':36,'75':36,'81':35,'82':35,'83':35,'85':35,'86':30,'87':30,'88':30,'89':30,'91':31,'92':31};
 function kocsiEnabled(){ try{ return localStorage.getItem('mik_kocsi')!=='0'; }catch(e){ return true; } }
-function kocsiOf(sid, route, time){
+function kocsiFor(v, idx){
   if(!kocsiEnabled()) return null;
-  const nm = STOPS[sid] && STOPS[sid][0];
+  const nm = STOPS[v.stops[idx]] && STOPS[v.stops[idx]][0];
   if(!nm || nm.indexOf('Autóbusz-állomás')!==0) return null;
-  let k = null;
-  if(sid==='724679' && time) k = KOCSI.dep[route+'|'+String(time).slice(0,5)];
-  if(!k) k = KOCSI.stop[sid];
-  return (k && k!==120) ? k-100 : null;
+  if(idx >= v.stops.length-1) return null;
+  const e = KOCSI_ROUTE[ROUTES[v.r][0]]; if(e==null) return null;
+  if(typeof e==='number') return e;
+  return /^Töröcske/.test(v.head) ? e.t : e.d;
 }
-function kocsiSet(sid){
-  if(!kocsiEnabled()) return [];
-  if(sid==='724679'){ return [...new Set(Object.values(KOCSI.dep).filter(k=>k!==120).map(k=>k-100))].sort((a,b)=>a-b); }
-  const k = KOCSI.stop[sid]; return (k && k!==120) ? [k-100] : [];
-}
-function kocsiLabel(sid){
-  if(!kocsiEnabled()) return '';
-  const s = kocsiSet(sid); if(!s.length) return KOCSI.stop[sid]===120 ? 'Leszállóhely' : '';
-  return s.length===1 ? s[0]+'. kocsiállás' : 'Vegyes kocsiállások';
+function kocsiGroups(ids){
+  const g = {};
+  if(!kocsiEnabled()) return g;
+  ids.forEach(sid=>(VARIANTS_BY_STOP[sid]||[]).forEach(({v, idx})=>{
+    const k = kocsiFor(v, idx); if(!k) return;
+    const o = g[k] = g[k] || {ids:new Set(), rids:new Set()};
+    o.ids.add(sid); o.rids.add(v.r);
+  }));
+  return g;
 }
 const ALL_STOP_NAMES = Object.keys(STOPS_BY_NAME).sort((a,b)=>a.localeCompare(b,'hu'));
 
@@ -2077,7 +2077,7 @@ function initRouteMap(v){
     v.stops.forEach((sid, idx)=>{
       const s = STOPS[sid];
       const m = L.circleMarker([s[1], s[2]], {radius:8, color:'#2B6FD4', weight:2, fillColor:'#2B6FD4', fillOpacity:0.85}).addTo(map);
-      m.bindPopup(`<div class="mappopup"><b>${idx+1}. ${esc(s[0])}</b>${kocsiLabel(sid)?`<br><span class="mp-sub">${esc(kocsiLabel(sid))}</span>`:''}<br><a href="#" data-popup-stop="${sid}">Megállólap megnyitása →</a></div>`);
+      m.bindPopup(`<div class="mappopup"><b>${idx+1}. ${esc(s[0])}</b><br><a href="#" data-popup-stop="${sid}">Megállólap megnyitása →</a></div>`);
       m.on('popupopen', (e)=>{
         const el = e.popup.getElement().querySelector('[data-popup-stop]');
         if(el) el.onclick = (ev)=>{ ev.preventDefault(); openStopDetail(sid); };
@@ -2167,12 +2167,11 @@ function drawGrid(v){
   trips.forEach((t,i)=> h += `<th class="${i===nextCol?'nextcell':''}">${t.t[0].slice(0,5)}</th>`);
   h += '</tr></thead><tbody>';
   v.stops.forEach((sid, si) => {
-    const kst = kocsiSet(sid).length===1 ? kocsiSet(sid)[0] : null;
-    h += `<tr><td class="stopname" data-sid="${sid}">${esc(STOPS[sid][0])}${kst?` <span class="kn">${kst}. ká.</span>`:''}</td>`;
+    const kst = kocsiFor(v, si);
+    h += `<tr><td class="stopname" data-sid="${sid}">${esc(STOPS[sid][0])}${kst?` <span class="kn">${kst}. kocsiállás</span>`:''}</td>`;
     trips.forEach((t,i)=>{
       const time = t.t[si];
-      const kk = (time && !kst && kocsiSet(sid).length>1) ? kocsiOf(sid, ROUTES[v.r][0], time) : null;
-      h += `<td class="${i===nextCol?'nextcell':''} ${time?'':'empty-cell'}">${time? time.slice(0,5) : '–'}${kk?`<sup class="kn">${kk}</sup>`:''}</td>`;
+      h += `<td class="${i===nextCol?'nextcell':''} ${time?'':'empty-cell'}">${time? time.slice(0,5) : '–'}</td>`;
     });
     h += '</tr>';
   });
@@ -2347,7 +2346,7 @@ function initStopsMap(){
     Object.keys(STOPS).forEach(sid=>{
       const s = STOPS[sid];
       const m = L.circleMarker([s[1], s[2]], {radius:9, color:'#2B6FD4', weight:2, fillColor:'#2B6FD4', fillOpacity:0.85}).addTo(stopLayer);
-      m.bindPopup(`<div class="mappopup"><b>${esc(s[0])}</b>${kocsiLabel(sid)?`<br><span class="mp-sub">${esc(kocsiLabel(sid))}</span>`:''}<br><a href="#" data-popup-stop="${sid}">Megállólap megnyitása →</a></div>`);
+      m.bindPopup(`<div class="mappopup"><b>${esc(s[0])}</b><br><a href="#" data-popup-stop="${sid}">Megállólap megnyitása →</a></div>`);
       m.on('popupopen', (e)=>{
         const el = e.popup.getElement().querySelector('[data-popup-stop]');
         if(el) el.onclick = (ev)=>{ ev.preventDefault(); openStopDetail(sid); };
@@ -2426,30 +2425,53 @@ function openStopByName(name){
 function renderStopPlatforms(header, content){
   const name = state.stopId;
   const ids = STOPS_BY_NAME[name];
-  const isStation = kocsiEnabled() && ids.some(x=>KOCSI.stop[x]!==undefined||x==='724679');
-  header.innerHTML = headerBack(name, (isStation ? `${ids.length} kocsiállás-csoport · kocsiállás szerint rendezve` : `${ids.length} megállóhely ezzel a névvel`));
+  const groups = kocsiGroups(ids);
+  const gk = Object.keys(groups).map(Number).sort((a,b)=>a-b);
+  const badgeHtml = (rids)=>{
+    const arr = [...rids].map(id=>({id, short: ROUTES[id][0]})).sort((a,b)=>{
+      const na=parseInt(a.short), nb=parseInt(b.short);
+      if(!isNaN(na)&&!isNaN(nb)&&na!==nb) return na-nb; return a.short.localeCompare(b.short,'hu'); });
+    return arr.map(b=>`<span class="mini" data-route="${b.id}">${esc(b.short)}</span>`).join('');
+  };
+  let html;
+  if(gk.length){
+    header.innerHTML = headerBack(name, `${gk.length} kocsiállás · szám szerint rendezve`);
+    html = `<div class="section-label">Válassz kocsiállást <span class="betatag">TESZT</span></div><div class="card platformlist">`;
+    gk.forEach(n=>{
+      html += `<button class="rowbtn" data-kocsi="${n}"><div class="rt"><div class="rname">${n}. kocsiállás</div><div class="rsub badgesub">${badgeHtml(groups[n].rids)}</div></div><span class="chev">${ICO.chevronRight}</span></button>`;
+    });
+    const used = new Set(); gk.forEach(n=>groups[n].ids.forEach(x=>used.add(x)));
+    ids.filter(x=>!(VARIANTS_BY_STOP[x]||[]).some(({v,idx})=>kocsiFor(v,idx))).forEach(sid=>{
+      html += `<button class="rowbtn" data-sid="${sid}"><div class="rt"><div class="rname">Leszállóhely</div><div class="rsub badgesub">${badgeHtml(new Set(routeBadgesForStop(sid).map(b=>b.id)))}</div></div><span class="chev">${ICO.chevronRight}</span></button>`;
+    });
+    html += `</div>`;
+  }else{
+    header.innerHTML = headerBack(name, `${ids.length} megállóhely ezzel a névvel`);
+    html = `<div class="section-label">Válassz megállóhelyet</div><div class="card platformlist">`;
+    ids.forEach((sid,i)=>{
+      const badges = routeBadgesForStop(sid);
+      html += `<button class="rowbtn" data-sid="${sid}"><div class="rt"><div class="rname">${i+1}. megállóhely</div><div class="rsub badgesub">${badges.map(b=>`<span class="mini" data-route="${b.id}">${esc(b.short)}</span>`).join('')}</div></div><span class="chev">${ICO.chevronRight}</span></button>`;
+    });
+    html += `</div>`;
+  }
   document.getElementById('btn-back').onclick = goBack;
-  let html = `<div class="section-label">${isStation ? 'Válassz kocsiállást' : 'Válassz megállóhelyet'}</div><div class="card platformlist">`;
-  const ordIds = isStation ? ids.slice().sort((a,b)=>((kocsiSet(a).length>1?500:kocsiSet(a)[0])||999)-((kocsiSet(b).length>1?500:kocsiSet(b)[0])||999)) : ids;
-  ordIds.forEach((sid,i)=>{
-    const badges = routeBadgesForStop(sid);
-    const kl = kocsiLabel(sid);
-    html += `<button class="rowbtn" data-sid="${sid}"><div class="rt"><div class="rname">${kl ? esc(kl) : (i+1)+'. megállóhely'}</div><div class="rsub badgesub">${badges.map(b=>`<span class="mini" data-route="${b.id}">${esc(b.short)}</span>`).join('')}</div></div><span class="chev">${ICO.chevronRight}</span></button>`;
-  });
-  html += `</div>`;
   content.innerHTML = html;
   content.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>openStopDetail(b.dataset.sid));
+  content.querySelectorAll('[data-kocsi]').forEach(b=>b.onclick=()=>{
+    const n = +b.dataset.kocsi, g = groups[n]; const arr = [...g.ids];
+    go('stopDetail', {stopId: arr[0], kocsi: n, kocsiIds: arr});
+  });
   content.querySelectorAll('[data-route]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); openRoute(b.dataset.route); });
 }
 function openStopDetail(sid){
-  go('stopDetail', {stopId: sid});
+  go('stopDetail', {stopId: sid, kocsi: null, kocsiIds: null});
 }
 
 /* ---- STOP DETAIL ---- */
 function renderStopDetail(header, content){
   const sid = state.stopId;
   const s = STOPS[sid];
-  header.innerHTML = headerBack(s[0], (kocsiLabel(sid) ? kocsiLabel(sid)+' · indulások' : 'Indulások ebből a megállóból'), {starType:'stop', starId: sid});
+  header.innerHTML = headerBack(s[0], (state.kocsi ? state.kocsi+'. kocsiállás · indulások' : 'Indulások ebből a megállóból'), {starType:'stop', starId: sid});
   document.getElementById('btn-back').onclick = goBack;
   document.getElementById('btn-star').onclick = ()=>{ toggleFav('stop', sid, s[0]); render(); };
 
@@ -2463,15 +2485,17 @@ function renderStopDetail(header, content){
 function drawDepartures(sid){
   const area = document.getElementById('deparea');
   const active = new Set(activeServicesForDate(state.selectedDate));
-  const entries = VARIANTS_BY_STOP[sid] || [];
+  const sids = (state.kocsi && state.kocsiIds) ? state.kocsiIds : [sid];
   let deps = [];
-  entries.forEach(({v, idx})=>{
+  sids.forEach(s2=>(VARIANTS_BY_STOP[s2] || []).forEach(({v, idx})=>{
+    const kk = kocsiFor(v, idx);
+    if(state.kocsi && kk!==state.kocsi) return;
     v.trips.forEach(t=>{
       if(active.has(t.s) && t.t[idx]){
-        deps.push({time: t.t[idx], routeId: v.r, route: ROUTES[v.r][0], head: v.head, kocsi: kocsiOf(sid, ROUTES[v.r][0], t.t[idx])});
+        deps.push({time: t.t[idx], routeId: v.r, route: ROUTES[v.r][0], head: v.head, kocsi: kk});
       }
     });
-  });
+  }));
   deps.sort((a,b)=> a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
   if(!deps.length){
     area.innerHTML = emptyHtml('bus','Erre a napra nincs induló járat','Válassz másik napot.');
@@ -2711,8 +2735,8 @@ function vsUpdateTexts(p, pos){
   const ft = document.getElementById('vsFoot'); if(ft) ft.classList.toggle('hidden', VS.sync && !VS.notice);
   if(!p || !pos) return;
   const m = /^(.*)_(\d+)$/.exec(VS.key), v = VARIANTS.find(x=>x.id===m[1]), t = v.trips[+m[2]], n = v.stops.length;
-  { const nsid = v.stops[pos.nextIdx], kk = kocsiOf(nsid, ROUTES[v.r][0], t.t[pos.nextIdx]);
-    document.getElementById('vsNext').textContent = STOPS[nsid][0] + (kk ? ' · '+kk+'. kocsiállás' : ''); }
+  { const kk = kocsiFor(v, pos.nextIdx);
+    document.getElementById('vsNext').textContent = STOPS[v.stops[pos.nextIdx]][0] + (kk ? ' · '+kk+'. kocsiállás' : ''); }
   document.getElementById('vsNextT').textContent = t.t[pos.nextIdx].slice(0,5);
   const pct = n>1 ? Math.min(100, Math.max(0, (pos.idx + (pos.frac||0)) / (n-1) * 100)) : 0;
   document.getElementById('vsProg').style.width = pct.toFixed(1)+'%';
@@ -2810,7 +2834,7 @@ function renderMenu(header, content){
   html += `<div class="srcnote" style="padding:8px 4px 2px">${DATA_SOURCE==='gtfs' ? 'A hivatalos GTFS-feed legutóbbi állapota (2026. nov. 5.), 2026. dec. 12-ig érvényes menetrenddel.' : 'A hivatalosan közzétett menetrendből összeállított saját adatbázis (2026. nov. 3.), hibák előfordulhatnak benne.'}</div>`;
   html += `<div class="setlabel">Kocsiállások <span class="betatag">TESZT</span></div><div class="themerow">` + [[true,'bus','Be'],[false,'close','Ki']].map(([on,icon,lbl])=>
     `<button class="themebtn ${kocsiEnabled()===on?'active':''}" data-kocsi-opt="${on?1:0}">${ICO[icon]}<span>${lbl}</span></button>`).join('') + `</div>
-    <div class="srcnote" style="padding:6px 4px 2px">Kísérleti funkció: az autóbusz-állomás kocsiállás-számait a menetrendi adatokból következtetjük ki, ezért előfordulhat, hogy nem pontosak. Kikapcsolva a kocsiállások nem jelennek meg.</div>`;
+    <div class="srcnote" style="padding:6px 4px 2px">Kísérleti funkció: az autóbusz-állomás kocsiállásait a Kaposbusz menetrendi tájékoztatója alapján rendeljük a járatokhoz, de előfordulhat, hogy egy-egy járatnál nem pontos (pl. menetrendváltozás után). Kikapcsolva a kocsiállások nem jelennek meg.</div>`;
   html += `</div>` + mwClose();
 
   html += mwOpen('ext','Külső hivatkozások') + `<div class="card">`;
