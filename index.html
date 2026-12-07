@@ -991,6 +991,14 @@ html,body{background:var(--bg-base-a)!important;}
 .iosguide li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--maroon);color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
 .iosguide li svg{width:17px;height:17px;vertical-align:-3px;color:var(--maroon);}
 .iosguide .iosnote{margin:2px 14px 12px;padding:9px 12px;border-radius:12px;background:var(--turquoise-dim);color:var(--ink);font-size:12.5px;line-height:1.45;}
+.mini.cnt{background:var(--turquoise-dim);color:var(--turquoise);}
+.stopgrp .rowbtn[data-expand] .chev{transition:transform .25s;}
+.stopgrp.open .rowbtn[data-expand] .chev{transform:rotate(90deg);}
+.stopsubs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
+.stopgrp.open .stopsubs{grid-template-rows:1fr;}
+.stopsubs>div{overflow:hidden;background:rgba(122,42,58,.04);}
+.rowbtn.sub{padding-left:26px;}
+.rowbtn.sub .rname{font-size:14px;}
 </style></head>
 <body>
 <div id="app">
@@ -1909,12 +1917,12 @@ function renderRoutes(header, searchSlot, content){
         out += rowBtnHtml(`<div class="badge">${esc(r.short)}</div>`, r.long, 'Járat', `data-route="${r.id}"`);
       });
       sMatches.forEach(n=>{
-        out += rowBtnHtml('', n, routesServingStop(STOPS_BY_NAME[n][0]).slice(0,4).join(', '), `data-stopname="${escAttr(n)}"`);
+        out += stopRowHtml(n, STOPS_BY_NAME[n]);
       });
       out += '</div>';
       body.innerHTML = out;
       body.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{ closeSearchOverlay(); openRoute(b.dataset.route); });
-      body.querySelectorAll('[data-stopname]').forEach(b=>b.onclick=()=>{ closeSearchOverlay(); openStopByName(b.dataset.stopname); });
+      wireStopRows(body, STOPROW_NAV);
     });
   };
 
@@ -2183,12 +2191,49 @@ function drawGrid(v){
 
 /* ---- STOPS LIST ---- */
 function stopRowHtml(n, ids){
-  const badges = routeBadgesForStop(ids[0]).slice(0,8);
+  const seenR = new Set(); let badges = [];
+  ids.forEach(sid=>routeBadgesForStop(sid).forEach(x=>{ if(!seenR.has(x.id)){ seenR.add(x.id); badges.push(x); } }));
+  badges.sort((p,q)=>{ const na=parseInt(p.short), nb=parseInt(q.short); if(!isNaN(na)&&!isNaN(nb)&&na!==nb) return na-nb; return p.short.localeCompare(q.short,'hu'); });
+  const kg = ids.length>1 ? Object.keys(kocsiGroups(ids)).length : 0;
+  const cnt = ids.length>1 ? `<span class="mini cnt">${kg ? kg+' kocsiállás' : ids.length+' megállóhely'}</span>` : '';
+  badges = badges.slice(0, ids.length>1 ? 40 : 8);
   const sub = badges.length
-    ? `<div class="rsub badgesub">${badges.map(b=>`<span class="mini" data-route="${b.id}">${esc(b.short)}</span>`).join('')}</div>`
+    ? `<div class="rsub badgesub">${cnt}${badges.map(b=>`<span class="mini" data-route="${b.id}">${esc(b.short)}</span>`).join('')}</div>`
     : `<div class="rsub">Nincs induló járat</div>`;
+  if(ids.length>1){
+    return `<div class="stopgrp"><button class="rowbtn" data-expand="1"><div class="rt"><div class="rname">${esc(n)}</div>${sub}</div><span class="chev">${ICO.chevronRight}</span></button><div class="stopsubs"><div>${stopSubHtml(n, ids)}</div></div></div>`;
+  }
   return `<button class="rowbtn" data-stopname="${escAttr(n)}"><div class="rt"><div class="rname">${esc(n)}</div>${sub}</div><span class="chev">${ICO.chevronRight}</span></button>`;
 }
+function stopSubBadges(rids){
+  const arr = [...rids].map(id=>({id, short: ROUTES[id][0]})).sort((a,b)=>{ const na=parseInt(a.short), nb=parseInt(b.short); if(!isNaN(na)&&!isNaN(nb)&&na!==nb) return na-nb; return a.short.localeCompare(b.short,'hu'); });
+  return arr.map(b=>`<span class="mini" data-route="${b.id}">${esc(b.short)}</span>`).join('');
+}
+function stopSubHtml(n, ids){
+  const g = kocsiGroups(ids), gk = Object.keys(g).map(Number).sort((a,b)=>a-b);
+  const chev = `<span class="chev">${ICO.chevronRight}</span>`;
+  let out = '';
+  if(gk.length){
+    gk.forEach(k=>{ out += `<button class="rowbtn sub" data-sub-kocsi="${k}" data-name="${escAttr(n)}"><div class="rt"><div class="rname">${k}. kocsiállás</div><div class="rsub badgesub">${stopSubBadges(g[k].rids)}</div></div>${chev}</button>`; });
+    ids.filter(x=>!(VARIANTS_BY_STOP[x]||[]).some(({v,idx})=>kocsiFor(v,idx))).forEach(sid=>{
+      out += `<button class="rowbtn sub" data-sub-sid="${sid}" data-name="${escAttr(n)}"><div class="rt"><div class="rname">Leszállóhely</div></div>${chev}</button>`; });
+  }else{
+    ids.forEach((sid,i)=>{ out += `<button class="rowbtn sub" data-sub-sid="${sid}" data-name="${escAttr(n)}"><div class="rt"><div class="rname">${i+1}. megállóhely</div><div class="rsub badgesub">${stopSubBadges(new Set(routeBadgesForStop(sid).map(b=>b.id)))}</div></div>${chev}</button>`; });
+  }
+  return out;
+}
+function wireStopRows(body, hd){
+  body.querySelectorAll('[data-stopname]').forEach(b=>b.onclick=()=>hd.name(b.dataset.stopname));
+  body.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+  body.querySelectorAll('[data-sub-kocsi]').forEach(b=>b.onclick=()=>hd.kocsi(b.dataset.name, +b.dataset.subKocsi));
+  body.querySelectorAll('[data-sub-sid]').forEach(b=>b.onclick=()=>hd.sid(b.dataset.name, b.dataset.subSid));
+  body.querySelectorAll('[data-route]').forEach(b=>{ if(b.closest('[data-expand]')) return; b.onclick=(e)=>{ e.stopPropagation(); closeSearchOverlay(); openRoute(b.dataset.route); }; });
+}
+const STOPROW_NAV = {
+  name: n=>{ closeSearchOverlay(); openStopByName(n); },
+  kocsi: (n,k)=>{ closeSearchOverlay(); const arr = [...kocsiGroups(STOPS_BY_NAME[n])[k].ids]; go('stopDetail', {stopId: arr[0], kocsi: k, kocsiIds: arr}); },
+  sid: (n,sid)=>{ closeSearchOverlay(); openStopDetail(sid); }
+};
 
 function renderStops(header, searchSlot, content){
   header.innerHTML = headerSimple('MissIt Kaposvár','Megállók · válaszd ki az indulásokhoz', [
@@ -2204,13 +2249,12 @@ function renderStops(header, searchSlot, content){
       const matches = ALL_STOP_NAMES.filter(n=>norm(n).includes(q)).slice(0,25);
       if(!matches.length){ body.innerHTML = emptyHtml('search','Nincs találat'); return; }
       body.innerHTML = `<div class="card">` + matches.map(n=>stopRowHtml(n, STOPS_BY_NAME[n])).join('') + `</div>`;
-      body.querySelectorAll('[data-stopname]').forEach(b=>b.onclick=()=>{
-        closeSearchOverlay();
-        const sid = STOPS_BY_NAME[b.dataset.stopname][0];
-        const s = STOPS[sid];
-        if(STOPS_MAP){ STOPS_MAP.setView([s[1], s[2]], 16); if(stopMarkers[sid]) stopMarkers[sid].openPopup(); }
+      const zoomTo = (sid)=>{ closeSearchOverlay(); const s = STOPS[sid]; if(STOPS_MAP){ STOPS_MAP.setView([s[1], s[2]], 17); if(stopMarkers[sid]) stopMarkers[sid].openPopup(); } };
+      wireStopRows(body, {
+        name: n=>zoomTo(STOPS_BY_NAME[n][0]),
+        kocsi: (n,k)=>zoomTo([...kocsiGroups(STOPS_BY_NAME[n])[k].ids][0]),
+        sid: (n,sid)=>zoomTo(sid)
       });
-      body.querySelectorAll('[data-route]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); closeSearchOverlay(); openRoute(b.dataset.route); });
     });
   };
   document.getElementById('btn-stopslist').onclick = openStopsListOverlay;
@@ -2242,8 +2286,7 @@ function openStopsListOverlay(){
     if(!items.length){ body.innerHTML = emptyHtml('search','Nincs találat'); return; }
     body.innerHTML = `<div class="section-label" style="margin-top:2px;">Megállók (${items.length})</div><div class="card">` +
       items.slice(0,200).map(n=>stopRowHtml(n, STOPS_BY_NAME[n])).join('') + `</div>`;
-    body.querySelectorAll('[data-stopname]').forEach(b=>b.onclick=()=>{ closeSearchOverlay(); openStopByName(b.dataset.stopname); });
-    body.querySelectorAll('[data-route]').forEach(b=>b.onclick=(e)=>{ e.stopPropagation(); closeSearchOverlay(); openRoute(b.dataset.route); });
+    wireStopRows(body, STOPROW_NAV);
   }
   draw('');
   input.oninput = ()=> draw(norm(input.value.trim()));
