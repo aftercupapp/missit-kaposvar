@@ -2020,7 +2020,7 @@ function renderRoutes(header, searchSlot, content){
   }
   secs.nearby = collapseHeaderHtml('nearby','Hozzám közeli járatok')
     + `<div class="collapsebody ${isSectionCollapsed('nearby')?'closed':''}" id="body-nearby"><div class="card" id="nearbycard"></div></div>`;
-  secs.routes = collapseHeaderHtml('routes', `Vonalak (${ROUTE_LIST.length})`, true)
+  secs.routes = collapseHeaderHtml('routes', `Vonalak (${ROUTE_LIST.length})`)
     + `<div class="collapsebody ${isSectionCollapsed('routes')?'closed':''}" id="body-routes"><div id="gridWrapOuter">`
     + `<div class="livelegend" id="livelegend"><span class="livepulse sm"></span><span id="livelegendTxt">Jelenleg közlekedő járatok jelölve</span></div>`
     + (viewPref==='list' ? `<div class="card" id="rlist"></div>` : `<div class="routegrid" id="rgrid"></div>`)
