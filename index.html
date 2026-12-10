@@ -131,10 +131,11 @@ input, textarea{
 .content{min-height:0;}
 
 /* ---------- animations ---------- */
+@keyframes fadeSoft{from{opacity:0;}to{opacity:1;}}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 @keyframes popScale{0%{transform:scale(1);}45%{transform:scale(1.4);}100%{transform:scale(1);}}
 @keyframes spin{to{transform:rotate(360deg);}}
-.fx{animation:fadeInUp .3s cubic-bezier(.22,.9,.32,1) both;}
+.fx{animation:fadeSoft .45s ease-out both;}
 @keyframes slideFromR{from{opacity:.0;transform:translateX(38px);}to{opacity:1;transform:translateX(0);}}
 @keyframes slideFromL{from{opacity:.0;transform:translateX(-38px);}to{opacity:1;transform:translateX(0);}}
 .slide-r{animation:slideFromR .34s cubic-bezier(.22,.9,.32,1) both;}
@@ -511,7 +512,7 @@ input, textarea{
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;color:#fff;
   background:var(--maroon);
   box-shadow:0 3px 10px rgba(78,23,33,0.20);cursor:pointer;font-family:var(--sans);
-  transition:transform .12s ease;opacity:0;animation:fadeInUp .35s cubic-bezier(.22,.9,.32,1) both;
+  transition:transform .12s ease;opacity:0;animation:fadeSoft .6s ease-out both;
 }
 .routesq:active{transform:scale(0.92);}
 .routesq::before{
@@ -1970,8 +1971,7 @@ function nearbySearchOnlyHtml(){
 }
 
 function renderRoutes(header, searchSlot, content){
-  header.innerHTML = headerSimple('MissIt Kaposvár','', [{id:'btn-reorder', icon:'edit'},{id:'btn-planner', icon:'route'},{id:'btn-headersearch', icon:'search'}]);
-  document.getElementById('btn-planner').onclick = ()=>{ PLAN.open = true; goRoot('stops'); };
+  header.innerHTML = headerSimple('MissIt Kaposvár','', [{id:'btn-reorder', icon:'edit'},{id:'btn-headersearch', icon:'search'}]);
   document.getElementById('btn-reorder').onclick = ()=>{
     const on = content.classList.toggle('reordering');
     document.getElementById('btn-reorder').classList.toggle('active', on);
@@ -2068,7 +2068,7 @@ function renderRoutes(header, searchSlot, content){
     list.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>openRoute(b.dataset.route));
   }else{
     const grid = document.getElementById('rgrid');
-    grid.innerHTML = ROUTE_LIST.map((r,i)=>`<button class="routesq" style="animation-delay:${Math.min(i*14,320)}ms" data-route="${r.id}">${esc(r.short)}</button>`).join('');
+    grid.innerHTML = ROUTE_LIST.map((r,i)=>`<button class="routesq" data-route="${r.id}">${esc(r.short)}</button>`).join('');
     grid.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>openRoute(b.dataset.route));
   }
   updateRouteLiveMarks();
