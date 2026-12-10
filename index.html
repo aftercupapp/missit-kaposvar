@@ -1052,6 +1052,7 @@ html,body{background:var(--bg-base-a)!important;}
 .sw-veh{margin-top:3px;}
 .sw-veh .sw-sub.inl{margin:0 0 0 4px;}
 
+.habscroll{max-height:260px;overflow-y:auto;}
 .habrow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line,rgba(0,0,0,.07));}
 .habrow:last-child{border-bottom:0;}
 .habtxt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;}
@@ -2144,12 +2145,14 @@ function habitRoute(stopName){
   let best=null, bs=0; Object.keys(sc).forEach(r=>{ if(sc[r]>bs){ bs=sc[r]; best=r; } });
   return bs>=cfg.min ? best : null;
 }
+let HAB_CFG_OPEN = false;
 function habitCfgHtml(){
   const c = habCfg();
   const seg = (lbl, key, opts) => `<div class="setlabel" style="margin-top:12px">${lbl}</div><div class="themerow">` + opts.map(([v,t])=>`<button class="themebtn ${c[key]===v?'active':''}" data-habcfg="${key}" data-v="${v}"><span>${t}</span></button>`).join('') + `</div>`;
   const nowH = new Date().getHours(), nowDt = habDayType();
   const hours = Array.from({length:24},(_,i)=>`<option value="${i}"${i===nowH?' selected':''}>${i}:00</option>`).join('');
-  return seg('Mikor számít szokásnak?','min',[[1,'1 alkalom után'],[2,'2 után'],[3,'3 után']])
+  return `<button class="rowbtn ios-row ${HAB_CFG_OPEN?'open':''}" id="habCfgToggle" aria-expanded="${HAB_CFG_OPEN}" style="margin-top:8px"><div class="rowicon">${ICO.sliders}</div><div class="rt"><div class="rname">Testreszabás</div><div class="rsub">Küszöb, napszak, kézi hozzáadás</div></div><span class="chev">${ICO.chevronRight}</span></button><div class="iosguide ${HAB_CFG_OPEN?'open':''}" id="habCfgBox"><div>`
+    + seg('Mikor számít szokásnak?','min',[[1,'1 alkalom után'],[2,'2 után'],[3,'3 után']])
     + seg('Napszak tűrése','win',[[0,'Pontos óra'],[1,'±1 óra'],[2,'±2 óra']])
     + seg('Nap típusa','split',[[true,'Külön (hétköznap/hétvége)'],[false,'Mindegy']])
     + `<div class="setlabel" style="margin-top:12px">Szokás hozzáadása kézzel</div>
@@ -2160,12 +2163,12 @@ function habitCfgHtml(){
       <select id="habDt">${['hétköznap','szombat','vasárnap'].map(d=>`<option${d===nowDt?' selected':''}>${d}</option>`).join('')}</select>
       <select id="habHour">${hours}</select></div>
       <button class="locbtn primary" id="habAdd">Hozzáadás</button><div class="srcnote" id="habMsg" style="padding:4px 0 0"></div>
-    </div>`;
+    </div>` + `<div class="setlabel" style="margin-top:12px">Megjegyzett szokások</div>` + habitListHtml() + `</div></div>`;
 }
 function habitListHtml(){
-  const o = habLoad(); const ks = Object.keys(o).sort((a,b)=>o[b]-o[a]).slice(0,10);
+  const o = habLoad(); const ks = Object.keys(o).sort((a,b)=>o[b]-o[a]);
   if(!ks.length) return `<div class="srcnote" style="padding:8px 4px 2px">Még nincs megjegyzett szokás. Ha egy megálló indulásai közül megnyitsz egy járatot, az app megjegyzi (csak ezen az eszközön).</div>`;
-  return `<div class="card" style="margin-top:8px">` + ks.map(k=>{
+  return `<div class="card habscroll" style="margin-top:8px">` + ks.map(k=>{
     const p = k.split('\t');
     return `<div class="habrow"><div class="badge sm">${esc(p[1])}</div><div class="habtxt"><b>${esc(p[0])}</b><span>${esc(p[2])}, ${p[3]} óra körül · ${o[k]}×</span></div><button class="habdel" data-habdel="${escAttr(k)}" aria-label="Törlés">${ICO.close}</button></div>`;
   }).join('') + `</div><button class="locbtn ghost" id="habClear" style="margin:8px 0 0">Összes szokás törlése</button>`;
@@ -3161,7 +3164,7 @@ function renderMenu(header, content){
     <div class="srcnote" style="padding:6px 4px 2px">Kísérleti funkció: az autóbusz-állomás kocsiállásait a Kaposbusz menetrendi tájékoztatója alapján rendeljük a járatokhoz, de előfordulhat, hogy egy-egy járatnál nem pontos (pl. menetrendváltozás után). Kikapcsolva a kocsiállások nem jelennek meg.</div>`;
   html += `<div class="setlabel">Szokások megjegyzése</div><div class="themerow">` + [[true,'clock','Be'],[false,'close','Ki']].map(([on,icon,lbl])=>
     `<button class="themebtn ${habitsEnabled()===on?'active':''}" data-habit-opt="${on?1:0}">${ICO[icon]}<span>${lbl}</span></button>`).join('') + `</div>
-    <div class="srcnote" style="padding:6px 4px 2px">Az app megjegyzi, melyik megállónál melyik járatot nyitod meg a nap és a napszak szerint, és a kezdőlapon ezt ajánlja először. Az adatok csak ezen az eszközön maradnak.</div>` + (habitsEnabled() ? habitCfgHtml() + habitListHtml() : '');
+    <div class="srcnote" style="padding:6px 4px 2px">Az app megjegyzi, melyik megállónál melyik járatot nyitod meg a nap és a napszak szerint, és a kezdőlapon ezt ajánlja először. Az adatok csak ezen az eszközön maradnak.</div>` + (habitsEnabled() ? habitCfgHtml() : '');
   html += `</div>` + mwClose();
 
   html += mwOpen('ext','Külső hivatkozások') + `<div class="card">`;
@@ -3197,6 +3200,7 @@ function renderMenu(header, content){
     try{ localStorage.setItem('mik_menu_closed', JSON.stringify(set)); }catch(e){}
     if(!closed && id==='veh'){ const t = content.querySelector('#vcarTrack'); if(t) t.scrollLeft = 0; }
   });
+  { const ct = content.querySelector('#habCfgToggle'); if(ct) ct.onclick = ()=>{ HAB_CFG_OPEN = !HAB_CFG_OPEN; const g = content.querySelector('#habCfgBox'); g.classList.toggle('open', HAB_CFG_OPEN); ct.classList.toggle('open', HAB_CFG_OPEN); ct.setAttribute('aria-expanded', String(HAB_CFG_OPEN)); }; }
   const iosT = content.querySelector('#iosToggle');
   if(iosT) iosT.onclick = ()=>{ const g = content.querySelector('#iosGuide'); const o = g.classList.toggle('open'); iosT.classList.toggle('open', o); iosT.setAttribute('aria-expanded', String(o)); };
   const dt = content.querySelector('#diagTap');
